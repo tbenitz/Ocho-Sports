@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c0e12">
+<meta name="description" content="Play Pocket Kick, Moto Mallet, Rebound Rush, Slapshot Golf and Puck Pocket in one 3D sports arcade.">
+<title>Ocho Sports • Arcade</title>
+<link rel="icon" href="logo.svg">
+<link rel="preload" as="font" href="art/heavy.woff2" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="art/kick.webp">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="home">
+  <header><div class="wrap bar">
+    <div class="brand"><img src="logo.svg" alt=""><span>OCHO <em>SPORTS</em></span></div>
+    <nav><button class="records" id="records"><i data-icon="trophy"></i><span>My records</span></button>
+    <div class="divider"></div>
+    <button class="square sound" aria-label="Sound" title="Sound"></button>
+    <button class="square fullscreen" aria-label="Full screen" title="Full screen"></button></nav>
+  </div></header>
+  <main class="wrap">
+    <section id="hero" aria-label="Selected game">
+      <div id="covers"></div>
+      <div id="intro" aria-live="polite">
+        <div id="sport" class="label"></div>
+        <h1 id="title"></h1><p id="desc"></p>
+        <div class="actions">
+          <button class="primary" id="play"><i data-icon="play"></i>Play now</button>
+          <button class="secondary" id="help"><i data-icon="book"></i>How to play</button>
+        </div>
+      </div>
+      <div class="change"><div id="dots"></div>
+        <button class="circle" id="prev" aria-label="Previous game"><i data-icon="left"></i></button>
+        <button class="circle" id="next" aria-label="Next game"><i data-icon="right"></i></button>
+      </div>
+    </section>
+    <section id="shelf" aria-labelledby="shelfheading">
+      <div class="shelfbar"><h2 id="shelfheading"><span class="slashes"></span>Game lineup</h2>
+      <button id="shuffle"><i data-icon="shuffle"></i>Random game</button></div>
+      <div id="lineup"></div>
+    </section>
+  </main>
+</div>
+<div id="arena" hidden>
+  <div id="surface"><canvas id="world"></canvas><canvas id="overlay"></canvas></div>
+  <div id="gamename"></div>
+  <div id="scores"><b></b><strong></strong><b></b></div>
+  <nav id="tools"><button class="square sound" aria-label="Sound"></button><button class="square fullscreen" aria-label="Full screen"></button><button id="pause" class="square" aria-label="Pause (Esc)" title="Pause (Esc)"><i data-icon="pause"></i></button></nav>
+  <div id="toast"></div><div id="hint"></div>
+  <div id="pad" hidden><div id="stick"><b></b></div><div id="touchkeys"></div></div>
+</div>
+<dialog id="modal" aria-labelledby="modalTitle"></dialog>
+<script type="module" src="app.js"></script>
+</body></html>
